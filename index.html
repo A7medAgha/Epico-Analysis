@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم إبيكو للمبيدات | Q2 2026</title>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <button id="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <span class="mobile-logo-text">إبيكو للمبيدات</span>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class="fa-solid fa-flask-vial"></i></div>
+                <div class="logo-text">
+                    <h2>إبيكو للمبيدات</h2>
+                    <span>تحليل الربع الثاني 2026</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-tab="overview">
+                        <i class="fa-solid fa-chart-pie"></i><span>الملخص العام</span>
+                    </li>
+                    <li class="nav-item" data-tab="trend">
+                        <i class="fa-solid fa-chart-line"></i><span>اتجاه المبيعات</span>
+                    </li>
+                    <li class="nav-item" data-tab="categories">
+                        <i class="fa-solid fa-layer-group"></i><span>تحليل التصنيفات</span>
+                    </li>
+                    <li class="nav-item" data-tab="products">
+                        <i class="fa-solid fa-boxes-stacked"></i><span>أداء المنتجات</span>
+                    </li>
+                    <li class="nav-item" data-tab="customers">
+                        <i class="fa-solid fa-users"></i><span>تحليل العملاء (RFM)</span>
+                    </li>
+                    <li class="nav-item" data-tab="salespersons">
+                        <i class="fa-solid fa-user-tie"></i><span>أداء المناديب</span>
+                    </li>
+                    <li class="nav-item" data-tab="inventory">
+                        <i class="fa-solid fa-warehouse"></i><span>المخزون والراكد</span>
+                    </li>
+                    <li class="nav-item" data-tab="purchases">
+                        <i class="fa-solid fa-cart-shopping"></i><span>المشتريات والموردين</span>
+                    </li>
+                    <li class="nav-item" data-tab="quality">
+                        <i class="fa-solid fa-clipboard-check"></i><span>جودة البيانات</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="date-badge">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <span>الفترة: 1 إبريل - 3 يوليو 2026</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="tab-title">الملخص العام للتحليل</h1>
+                    <p id="tab-subtitle">إحصائيات الأداء الكلي والمؤشرات الحيوية للشركة</p>
+                </div>
+                <div class="header-actions">
+                    <!-- Date Filter Mode Selector -->
+                    <div class="filter-dropdown">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <select id="date-type-filter">
+                            <option value="all">كل الفترة</option>
+                            <option value="month">بالشهر</option>
+                            <option value="week">بالأسبوع</option>
+                            <option value="day">باليوم</option>
+                            <option value="custom">فترة مخصصة</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Dynamic Pickers -->
+                    <div class="filter-dropdown hidden" id="month-filter-container">
+                        <i class="fa-regular fa-calendar"></i>
+                        <select id="month-select-filter">
+                            <option value="2026-04">أبريل 2026</option>
+                            <option value="2026-05">مايو 2026</option>
+                            <option value="2026-06">يونيو 2026</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-dropdown hidden" id="week-filter-container">
+                        <i class="fa-solid fa-calendar-week"></i>
+                        <select id="week-select-filter">
+                            <!-- Populated dynamically in app.js -->
+                        </select>
+                    </div>
+
+                    <div class="date-range-inputs hidden" id="day-filter-container">
+                        <div class="date-input-group">
+                            <span>اختر اليوم:</span>
+                            <input type="date" id="single-date-filter" min="2026-04-01" max="2026-07-03" value="2026-04-01">
+                        </div>
+                    </div>
+
+                    <div class="date-range-inputs hidden" id="custom-date-container">
+                        <div class="date-input-group">
+                            <span>من:</span>
+                            <input type="date" id="start-date-filter" min="2026-04-01" max="2026-07-03" value="2026-04-01">
+                        </div>
+                        <div class="date-input-group">
+                            <span>إلى:</span>
+                            <input type="date" id="end-date-filter" min="2026-04-01" max="2026-07-03" value="2026-07-03">
+                        </div>
+                    </div>
+                    <div class="search-box hidden" id="global-search-container">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="global-search" placeholder="بحث...">
+                    </div>
+                    <div class="filter-dropdown hidden" id="category-filter-container">
+                        <i class="fa-solid fa-filter"></i>
+                        <select id="category-filter">
+                            <option value="all">كل التصنيفات</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Tab Content Sections -->
+            <div class="tab-panels">
+                
+                <!-- 1. OVERVIEW TAB -->
+                <section class="tab-panel active" id="panel-overview">
+                    <!-- KPI Cards Row -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card purple">
+                            <div class="kpi-info">
+                                <span>إجمالي الإيرادات</span>
+                                <h3 id="kpi-revenue">0 ج.م</h3>
+                                <p><i class="fa-solid fa-arrow-trend-up"></i> الفواتير الفعلية بعد التصفية</p>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-wallet"></i></div>
+                        </div>
+                        <div class="kpi-card green">
+                            <div class="kpi-info">
+                                <span>إجمالي الربح</span>
+                                <h3 id="kpi-profit">0 ج.م</h3>
+                                <p><i class="fa-solid fa-chart-line-up"></i> بعد تقدير تكاليف التصنيع</p>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                        </div>
+                        <div class="kpi-card blue">
+                            <div class="kpi-info">
+                                <span>هامش الربح %</span>
+                                <h3 id="kpi-margin">0%</h3>
+                                <p><i class="fa-solid fa-percent"></i> متوسط الهامش الإجمالي</p>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                        </div>
+                        <div class="kpi-card orange">
+                            <div class="kpi-info">
+                                <span>عدد الأوردرات</span>
+                                <h3 id="kpi-orders">0 أوردر</h3>
+                                <p><i class="fa-solid fa-receipt"></i> بعد استبعاد 19 عينة مجانية</p>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-box-open"></i></div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-grid secondary">
+                        <div class="kpi-card dark-card">
+                            <div class="kpi-info">
+                                <span>متوسط قيمة الأوردر</span>
+                                <h4 id="kpi-avg-order">0 ج.م</h4>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                        </div>
+                        <div class="kpi-card dark-card">
+                            <div class="kpi-info">
+                                <span>العملاء النشطين</span>
+                                <h4 id="kpi-active-customers">0 عميل</h4>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+                        </div>
+                        <div class="kpi-card dark-card">
+                            <div class="kpi-info">
+                                <span>إجمالي المشتريات</span>
+                                <h4 id="kpi-total-purchases">0 ج.م</h4>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                        </div>
+                        <div class="kpi-card dark-card">
+                            <div class="kpi-info">
+                                <span>قيمة المخزون الحالي</span>
+                                <h4 id="kpi-stock-value">0 ج.م</h4>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-cubes"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Layout: Split charts & alerts -->
+                    <div class="dashboard-row grid-2-1">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>الملخص الشهري للأرباح والمبيعات</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-overview-monthly"></canvas>
+                            </div>
+                        </div>
+                        <div class="card alert-card">
+                            <div class="card-header">
+                                <h3>أهم ملاحظات جودة البيانات والتحليل</h3>
+                            </div>
+                            <div class="alerts-list" id="overview-observations">
+                                <!-- Dynamic List -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. TREND TAB -->
+                <section class="tab-panel" id="panel-trend">
+                    <div class="dashboard-row grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>تطور المبيعات والأرباح الشهرية</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-trend-monthly"></canvas>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>مقارنة الكميات المباعة وعدد الفواتير شهرياً</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-trend-qty-orders"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-row">
+                        <div class="card table-card">
+                            <div class="card-header">
+                                <h3>جدول مقارنة الأداء الشهري</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table" id="table-trend-monthly">
+                                    <thead>
+                                        <tr>
+                                            <th>الشهر</th>
+                                            <th>عدد الأوردرات</th>
+                                            <th>الإيراد (ج.م)</th>
+                                            <th>التكلفة (ج.م)</th>
+                                            <th>الربح (ج.م)</th>
+                                            <th>هامش الربح %</th>
+                                            <th>الكمية المباعة</th>
+                                            <th>العملاء النشطين</th>
+                                            <th>متوسط الأوردر</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-trend-monthly"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trend text analysis analysis card -->
+                    <div class="dashboard-row">
+                        <div class="card text-analysis-card">
+                            <div class="card-header">
+                                <h3>تحليل تراجع مبيعات شهر مايو 2026</h3>
+                            </div>
+                            <div class="text-analysis-grid">
+                                <div class="analysis-box problem">
+                                    <h4><i class="fa-solid fa-triangle-exclamation"></i> المشكلة المرصودة</h4>
+                                    <p id="trend-note-problem"></p>
+                                </div>
+                                <div class="analysis-box cause">
+                                    <h4><i class="fa-solid fa-circle-question"></i> الأسباب المحتملة</h4>
+                                    <p id="trend-note-cause"></p>
+                                </div>
+                                <div class="analysis-box solution">
+                                    <h4><i class="fa-solid fa-lightbulb"></i> الحلول المقترحة</h4>
+                                    <p id="trend-note-solution"></p>
+                                </div>
+                                <div class="analysis-box action">
+                                    <h4><i class="fa-solid fa-list-check"></i> المطلوب تنفيذه</h4>
+                                    <p id="trend-note-action"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. CATEGORIES TAB -->
+                <section class="tab-panel" id="panel-categories">
+                    <div class="dashboard-row grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>مقارنة إيرادات وأرباح التصنيفات الكبرى</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-categories-rev-prof"></canvas>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>هوامش ربح التصنيفات (%)</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-categories-margins"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-row">
+                        <div class="card table-card">
+                            <div class="card-header">
+                                <h3>جدول أداء التصنيفات التفصيلي</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table" id="table-categories">
+                                    <thead>
+                                        <tr>
+                                            <th class="sortable" data-sort="category">التصنيف <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="revenue">الإيراد (ج.م) <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="cost">التكلفة (ج.م) <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="profit">الربح (ج.م) <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="margin">هامش الربح % <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="qty_sold">الكمية المباعة <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="products_count">عدد الأصناف <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="orders">عدد الأوردرات <i class="fa-solid fa-sort"></i></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-categories"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. PRODUCTS TAB -->
+                <section class="tab-panel" id="panel-products">
+                    <!-- Filters row -->
+                    <div class="kpi-grid secondary mini">
+                        <div class="kpi-card mini-card" id="btn-filter-all-prod">
+                            <div class="kpi-info">
+                                <span>كل الأصناف</span>
+                                <h4 id="count-all-prod">0</h4>
+                            </div>
+                        </div>
+                        <div class="kpi-card mini-card red" id="btn-filter-neg-prod">
+                            <div class="kpi-info">
+                                <span>أصناف ذات هامش ربح سالب</span>
+                                <h4 id="count-neg-prod">0</h4>
+                            </div>
+                        </div>
+                        <div class="kpi-card mini-card green" id="btn-filter-top-prod">
+                            <div class="kpi-info">
+                                <span>الأعلى إيراداً (Pareto Class A)</span>
+                                <h4 id="count-top-prod">0</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-row grid-2-1">
+                        <div class="card table-card">
+                            <div class="card-header">
+                                <h3 id="table-products-title">جدول المنتجات</h3>
+                            </div>
+                            <div class="table-wrapper select-table">
+                                <table class="data-table" id="table-products">
+                                    <thead>
+                                        <tr>
+                                            <th class="sortable" data-sort="product">اسم المنتج <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="category">التصنيف <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="qty_sold">الكمية <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="revenue">الإيراد (ج.م) <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="profit">الربح (ج.م) <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="margin">هامش ربح % <i class="fa-solid fa-sort"></i></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-products"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="products-pagination"></div>
+                        </div>
+                        
+                        <div class="card detail-sidebar" id="product-detail-card">
+                            <div class="card-header">
+                                <h3>تفاصيل الصنف المحدد</h3>
+                            </div>
+                            <div class="detail-content" id="product-detail-content">
+                                <p class="placeholder-text">اختر منتجاً من الجدول لعرض تفاصيله وهيكله الربحي بالكامل.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. CUSTOMERS TAB -->
+                <section class="tab-panel" id="panel-customers">
+                    <div class="kpi-grid secondary mini">
+                        <div class="kpi-card mini-card" id="btn-cust-all">
+                            <div class="kpi-info">
+                                <span>إجمالي العملاء</span>
+                                <h4 id="count-cust-all">0</h4>
+                            </div>
+                        </div>
+                        <div class="kpi-card mini-card red" id="btn-cust-neg">
+                            <div class="kpi-info">
+                                <span>عملاء بـخسارة صافية للشركة</span>
+                                <h4 id="count-cust-neg">0</h4>
+                            </div>
+                        </div>
+                        <div class="kpi-card mini-card purple" id="btn-cust-pareto">
+                            <div class="kpi-info">
+                                <span>كبار العملاء (Pareto A)</span>
+                                <h4 id="count-cust-pareto">0</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-row grid-2-1">
+                        <div class="card table-card">
+                            <div class="card-header">
+                                <h3 id="table-customers-title">قائمة العملاء والتحليل المالي</h3>
+                            </div>
+                            <div class="table-wrapper select-table">
+                                <table class="data-table" id="table-customers">
+                                    <thead>
+                                        <tr>
+                                            <th class="sortable" data-sort="customer">العميل <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="orders">الفواتير <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="revenue">الإيراد (ج.م) <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="profit">صافي الربح <i class="fa-solid fa-sort"></i></th>
+                                            <th class="sortable" data-sort="margin">الهامش % <i class="fa-solid fa-sort"></i></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-customers"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="customers-pagination"></div>
+                        </div>
+                        
+                        <div class="card detail-sidebar" id="customer-detail-card">
+                            <div class="card-header">
+                                <h3>تفاصيل العميل المحدد</h3>
+                            </div>
+                            <div class="detail-content" id="customer-detail-content">
+                                <p class="placeholder-text">اختر عميلاً من الجدول لعرض تفاصيل تعاملاته وحساباته.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. SALESPERSONS TAB -->
+                <section class="tab-panel" id="panel-salespersons">
+                    <div class="dashboard-row grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>حصة المناديب من إجمالي المبيعات (ج.م)</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-salespersons-rev"></canvas>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>ربحية المناديب وتوزيع الهوامش (%)</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-salespersons-profitability"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-row">
+                        <div class="card table-card">
+                            <div class="card-header">
+                                <h3>أداء مندوبي المبيعات</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table" id="table-salespersons">
+                                    <thead>
+                                        <tr>
+                                            <th>المندوب</th>
+                                            <th>عدد الأوردرات</th>
+                                            <th>الإيراد (ج.م)</th>
+                                            <th>الربح المحقق (ج.م)</th>
+                                            <th>هامش الربح %</th>
+                                            <th>العملاء النشطين</th>
+                                            <th>متوسط قيمة الأوردر</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-salespersons"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. INVENTORY TAB -->
+                <section class="tab-panel" id="panel-inventory">
+                    <!-- Inventory overview stats -->
+                    <div class="kpi-grid secondary">
+                        <div class="kpi-card dark-card">
+                            <div class="kpi-info">
+                                <span>إجمالي قيمة المخزون</span>
+                                <h4 id="stock-kpi-total-val">0 ج.م</h4>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-coins"></i></div>
+                        </div>
+                        <div class="kpi-card dark-card red">
+                            <div class="kpi-info">
+                                <span>قيمة المخزون الراكد</span>
+                                <h4 id="stock-kpi-stagnant-val">0 ج.م</h4>
+                                <p id="stock-kpi-stagnant-share">تمثل 0% من المخزون</p>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-skull-crossbones"></i></div>
+                        </div>
+                        <div class="kpi-card dark-card">
+                            <div class="kpi-info">
+                                <span>أصناف المخزون الباقية</span>
+                                <h4 id="stock-kpi-items-count">0 صنف</h4>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        </div>
+                        <div class="kpi-card dark-card red">
+                            <div class="kpi-info">
+                                <span>عدد الأصناف الراكدة</span>
+                                <h4 id="stock-kpi-stagnant-count">0 صنف</h4>
+                            </div>
+                            <div class="kpi-icon"><i class="fa-solid fa-hourglass-empty"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-row grid-2-1">
+                        <!-- Left: Stagnant stock table -->
+                        <div class="card table-card">
+                            <div class="card-header">
+                                <h3>قائمة الأصناف الراكدة بالتفصيل (لم تباع في آخر 3 أشهر)</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table" id="table-stagnant">
+                                    <thead>
+                                        <tr>
+                                            <th>المنتج</th>
+                                            <th>التصنيف</th>
+                                            <th>الكمية الراكدة</th>
+                                            <th>قيمة الراكد (ج.م)</th>
+                                            <th>الحالة والملاحظة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-stagnant"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="stagnant-pagination"></div>
+                        </div>
+                        
+                        <!-- Right: Category share of inventory value -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>توزيع قيمة المخزون الحالي حسب فئات المنتجات</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-inventory-categories"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. PURCHASES TAB -->
+                <section class="tab-panel" id="panel-purchases">
+                    <div class="dashboard-row grid-2">
+                        <!-- Left: Suppliers table -->
+                        <div class="card table-card">
+                            <div class="card-header">
+                                <h3>أفضل الموردين حسب الإنفاق</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table" id="table-suppliers">
+                                    <thead>
+                                        <tr>
+                                            <th>المورد</th>
+                                            <th>عدد الأوردرات</th>
+                                            <th>إجمالي الإنفاق (ج.م)</th>
+                                            <th>الكمية المشتراة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-suppliers"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <!-- Right: Purchases by Category -->
+                        <div class="card table-card">
+                            <div class="card-header">
+                                <h3>توزيع المشتريات حسب تصنيف المواد</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table" id="table-purchases-category">
+                                    <thead>
+                                        <tr>
+                                            <th>التصنيف</th>
+                                            <th>إجمالي المشتريات (ج.م)</th>
+                                            <th>الكمية الكلية</th>
+                                            <th>عدد الأصناف</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-purchases-category"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Alert about concentration in purchases -->
+                    <div class="dashboard-row">
+                        <div class="card warning-card flex-row">
+                            <div class="warning-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="warning-text">
+                                <h3>ملاحظة استراتيجية للمشتريات (مخاطر تركز الموردين)</h3>
+                                <p>
+                                    تتركز مشتريات الشركة بشكل شبه كامل (**68.4%**) لدى مورد واحد وهو **"شركة تبارك السادات SC"** بقيمة إنفاق تزيد عن **192.3 مليون ج.م**، أغلبها يتركز في منتج **"كلوريد البوتاسيوم"** بقيمة **191.5 مليون ج.م** وبكمية **7.6 مليون كجم**.
+                                    يُنصح بشدة بدراسة مرونة التخزين، ومراجعة شروط السداد مع هذا المورد الرئيسي لضمان توفير تدفقات سيولة ملائمة للشركة وتجنب الانقطاع المفاجئ للإمدادات.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. QUALITY TAB -->
+                <section class="tab-panel" id="panel-quality">
+                    <div class="dashboard-row grid-2-1">
+                        <!-- Data cleansing summaries -->
+                        <div class="card table-card">
+                            <div class="card-header">
+                                <h3>تقييم جودة البيانات ونسب الدقة ومحتوى المعالجة الفعلي</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table" id="table-quality">
+                                    <thead>
+                                        <tr>
+                                            <th>الجزء المالي/التشغيلي</th>
+                                            <th>نسبة الدقة التقديرية</th>
+                                            <th>تفاصيل جودة البيانات وما تم إصلاحه فعلياً</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-quality"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Big Summary text -->
+                        <div class="card text-analysis-card">
+                            <div class="card-header">
+                                <h3>الخلاصة الإحصائية لجودة البيانات</h3>
+                            </div>
+                            <div class="quality-summary-content">
+                                <p id="quality-summary-text" class="summary-paragraph"></p>
+                                <div class="cleansing-checks">
+                                    <div class="check-item active">
+                                        <div class="check-icon"><i class="fa-solid fa-check-double"></i></div>
+                                        <div class="check-info">
+                                            <h5>استبعاد المعاملات الصفرية</h5>
+                                            <p>تم استبعاد الأوردرات التي تمت بكمية مساوية لصفر (6 أوردرات).</p>
+                                        </div>
+                                    </div>
+                                    <div class="check-item active">
+                                        <div class="check-icon"><i class="fa-solid fa-check-double"></i></div>
+                                        <div class="check-info">
+                                            <h5>تعديل قيم التكلفة الناقصة</h5>
+                                            <p>تمت معالجة وتقدير التكلفة يدوياً لـ 13 منتجاً لم يكن لهم تكلفة مسجلة (تصنيعات بالطلب).</p>
+                                        </div>
+                                    </div>
+                                    <div class="check-item active">
+                                        <div class="check-icon"><i class="fa-solid fa-check-double"></i></div>
+                                        <div class="check-info">
+                                            <h5>حذف مخزون الشركات المندمجة</h5>
+                                            <p>تم استبعاد 42 صنفاً من المخزون تخص شركة أخرى من مخلفات دمج الأنظمة القديم للتأكد من قيمة المخزون الحقيقية.</p>
+                                        </div>
+                                    </div>
+                                    <div class="check-item active">
+                                        <div class="check-icon"><i class="fa-solid fa-check-double"></i></div>
+                                        <div class="check-info">
+                                            <h5>تطهير حساب الأوردرات والمناديب</h5>
+                                            <p>استبعاد أوردرات العينات المجانية وتنظيف الأسماء المكررة للمناديب.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Inject Data Script -->
+    <script src="data.js"></script>
+    <!-- Inject Control Script -->
+    <script src="app.js"></script>
+</body>
+</html>
